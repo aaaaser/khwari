@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Management - KHWARI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KHWARI</h2>
+                <small>AI Ecosystem</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+        <a class="menu" href="/">▦ Overview</a>
+        <a class="menu" href="/departments">▤ Departemen</a>
+        <a class="menu active" href="/agents">◈ Agents</a>
+
+        <p class="menu-label">MANAJEMEN</p>
+        <a class="menu" href="#">⌘ API Management</a>
+        <a class="menu" href="#">▣ Token Usage</a>
+        <a class="menu" href="#">▤ Storage</a>
+        <a class="menu" href="#">◷ Activity Logs</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Agent Management</h2>
+                <p>Daftar seluruh agen yang terdaftar di KHWARI.</p>
+            </div>
+            <div class="system-status">
+                <span></span> System Dashboard
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Manajemen Agen AI</h2>
+                <p>Pantau identitas, peran, dan konfigurasi seluruh agen.</p>
+            </div>
+            <div class="welcome-icon">◈</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Agen</p>
+                <h2>{{ agents|length }}</h2>
+                <small>Agen ditemukan dari konfigurasi</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Departemen dengan Agen</p>
+                <h2>{{ agents|map(attribute='department')|unique|list|length }}</h2>
+                <small>Departemen terdeteksi</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Daftar Agen</h3>
+                <span class="muted">{{ agents|length }} agen</span>
+            </div>
+
+            <div class="agent-toolbar">
+                <input
+                    type="search"
+                    id="agentSearch"
+                    placeholder="Cari nama, ID, atau peran agen..."
+                >
+
+                <select id="departmentFilter">
+                    <option value="">Semua Departemen</option>
+                    {% for department in agents|map(attribute='department')|unique|sort %}
+                    <option value="{{ department|lower }}">{{ department|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="agent-table" id="agentTable">
+                    <thead>
+                        <tr>
+                            <th>Nama Agen</th>
+                            <th>Departemen</th>
+                            <th>Peran</th>
+                            <th>Model AI</th>
+                            <th>Status</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for agent in agents %}
+                        <tr
+                            data-search="{{ (agent.name ~ ' ' ~ agent.id ~ ' ' ~ agent.role)|lower }}"
+                            data-department="{{ agent.department|lower }}"
+                        >
+                            <td>
+                                <strong>{{ agent.name }}</strong>
+                                <small class="table-subtitle">{{ agent.id }}</small>
+                            </td>
+                            <td>{{ agent.department|title }}</td>
+                            <td>{{ agent.role }}</td>
+                            <td>{{ agent.model }}</td>
+                            <td><span class="status">Configured</span></td>
+                            <td>
+                                <a class="detail-link"
+                                   href="{{ url_for('agent_detail', agent_id=agent.id) }}">
+                                    Lihat →
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Belum ada agen yang terdaftar.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>KHWARI AI Ecosystem · Agent Management</footer>
+
+    </main>
+</div>
+
+<script>
+const searchInput = document.getElementById("agentSearch");
+const departmentFilter = document.getElementById("departmentFilter");
+
+function filterAgents() {
+    const search = searchInput.value.toLowerCase();
+    const department = departmentFilter.value.toLowerCase();
+
+    document.querySelectorAll("#agentTable tbody tr[data-search]")
+        .forEach(row => {
+            const matchesSearch = row.dataset.search.includes(search);
+            const matchesDepartment =
+                !department || row.dataset.department === department;
+
+            row.style.display =
+                matchesSearch && matchesDepartment ? "" : "none";
+        });
+}
+
+searchInput.addEventListener("input", filterAgents);
+departmentFilter.addEventListener("change", filterAgents);
+</script>
+
+</body>
+</html>

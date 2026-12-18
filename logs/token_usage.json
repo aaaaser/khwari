@@ -1,15 +1,15 @@
 {
-    "total_requests": 2,
-    "total_input_tokens": 774,
-    "total_output_tokens": 1238,
-    "total_tokens": 2012,
+    "total_requests": 4,
+    "total_input_tokens": 1547,
+    "total_output_tokens": 1452,
+    "total_tokens": 2999,
     "departments": {
         "jinggatech": {
-            "requests": 2,
-            "input_tokens": 774,
-            "output_tokens": 1238,
-            "total_tokens": 2012
+            "requests": 4,
+            "input_tokens": 1547,
+            "output_tokens": 1452,
+            "total_tokens": 2999
         }
     },
-    "last_updated": "2026-12-18T08:55:35.315984"
+    "last_updated": "2026-12-18T22:04:23.837759"
 }

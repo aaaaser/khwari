@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ agent.name }} - KHWARI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KHWARI</h2>
+                <small>AI Ecosystem</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+        <a class="menu" href="/">▦ Overview</a>
+        <a class="menu" href="/departments">▤ Departemen</a>
+        <a class="menu active" href="/agents">◈ Agents</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Detail Agen</h2>
+                <p>Informasi konfigurasi agen KHWARI.</p>
+            </div>
+            <a href="/agents">← Kembali ke daftar agen</a>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>{{ agent.name }}</h2>
+                <p>{{ agent.description }}</p>
+            </div>
+            <div class="welcome-icon">◈</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Departemen</p>
+                <h2>{{ agent.department|title }}</h2>
+                <small>Penempatan agen</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Peran</p>
+                <h2>{{ agent.role }}</h2>
+                <small>Fungsi agen</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Provider AI</p>
+                <h2>{{ agent.provider|upper }}</h2>
+                <small>Penyedia model</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Informasi Konfigurasi</h3>
+                <span class="status">File ditemukan</span>
+            </div>
+
+            <div class="detail-list">
+                <div>
+                    <span>Nama Agen</span>
+                    <strong>{{ agent.name }}</strong>
+                </div>
+                <div>
+                    <span>Agent ID</span>
+                    <strong>{{ agent.id }}</strong>
+                </div>
+                <div>
+                    <span>Departemen</span>
+                    <strong>{{ agent.department }}</strong>
+                </div>
+                <div>
+                    <span>Model AI</span>
+                    <strong>{{ agent.model }}</strong>
+                </div>
+                <div>
+                    <span>Provider</span>
+                    <strong>{{ agent.provider }}</strong>
+                </div>
+                <div>
+                    <span>Lokasi Konfigurasi</span>
+                    <strong>{{ agent.folder }}</strong>
+                </div>
+            </div>
+        </section>
+
+        <div class="card">
+            <h3>Status Agent</h3>
+
+            {% if agent.enabled %}
+                <p class="status-active">● Aktif</p>
+            {% else %}
+                <p class="status-inactive">● Nonaktif</p>
+            {% endif %}
+
+            <form
+                method="POST"
+                action="{{ url_for('toggle_agent', agent_id=agent.id) }}"
+                onsubmit="return confirm('Yakin ingin mengubah status agent ini?')"
+            >
+                {% if agent.enabled %}
+                    <button type="submit" class="btn-danger">
+                        Nonaktifkan Agent
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn-primary">
+                        Aktifkan Agent
+                    </button>
+                {% endif %}
+            </form>
+        </div>
+
+        <br>
+
+        <section class="panel">
+            <h3>Deskripsi Tugas</h3>
+            <p class="muted">{{ agent.description }}</p>
+        </section>
+
+        <footer>KHWARI AI Ecosystem · Agent Detail</footer>
+
+    </main>
+</div>
+</body>
+</html>

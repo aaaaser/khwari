@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departemen - KHWARI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KHWARI</h2>
+                <small>AI Ecosystem</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+        <a class="menu" href="/">▦ Overview</a>
+        <a class="menu active" href="/departments">▤ Departemen</a>
+        <a class="menu" href="/agents">◈ Agents</a>
+
+        <p class="menu-label">MANAJEMEN</p>
+        <a class="menu" href="#">⌘ API Management</a>
+        <a class="menu" href="#">▣ Token Usage</a>
+        <a class="menu" href="#">▤ Storage</a>
+        <a class="menu" href="#">◷ Activity Logs</a>
+
+        <div class="sidebar-bottom">
+            <small>KHWARI SYSTEM</small>
+            <p>Version 1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>Departemen</h2>
+                <p>Kelola dan pantau seluruh departemen KHWARI.</p>
+            </div>
+            <div class="system-status">
+                <span></span> System Dashboard
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Manajemen Departemen</h2>
+                <p>Pilih departemen untuk melihat agen dan aktivitasnya.</p>
+            </div>
+            <div class="welcome-icon">▤</div>
+        </section>
+
+        <section class="department-grid">
+            {% for dept in departments %}
+            <article class="department-card">
+                <div class="department-card-top">
+                    <div class="department-large-icon">{{ dept.icon }}</div>
+                    <span class="status {{ 'inactive' if not dept.active else '' }}">
+                        {{ 'Memiliki Agen' if dept.active else 'Belum Aktif' }}
+                    </span>
+                </div>
+
+                <h3>{{ dept.name }}</h3>
+                <p>{{ dept.description }}</p>
+
+                <div class="department-card-info">
+                    <span>Jumlah agen</span>
+                    <strong>{{ dept.agent_count }}</strong>
+                </div>
+
+                <a class="department-button"
+                   href="{{ url_for('department_detail', department_id=dept.id) }}">
+                    Buka Departemen →
+                </a>
+            </article>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

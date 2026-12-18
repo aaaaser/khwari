@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHWARI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KHWARI</h2>
+                <small>AI Ecosystem</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <a class="menu active" href="/">▦ Overview</a>
+        <a class="menu" href="/departments">▤ Departemen</a>
+        <a class="menu" href="/agents">◈ Agents</a>
+
+        <p class="menu-label">MANAJEMEN</p>
+
+        <a class="menu" href="#">⌘ API Management</a>
+        <a class="menu" href="#">▣ Token Usage</a>
+        <a class="menu" href="#">▤ Storage</a>
+        <a class="menu" href="#">◷ Activity Logs</a>
+
+        <div class="sidebar-bottom">
+            <small>KHWARI SYSTEM</small>
+            <p>Version 1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Overview</h2>
+                <p>Selamat datang di pusat kendali KHWARI.</p>
+            </div>
+            <div class="system-status">
+                <span></span> System Dashboard
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>KHWARI AI Ecosystem</h2>
+                <p>Pantau seluruh aktivitas agen dan departemen dalam satu tempat.</p>
+            </div>
+            <div class="welcome-icon">✦</div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Departemen</p>
+                <h2>{{ data.departments|length }}</h2>
+                <small>Terdaftar dalam sistem</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Agents</p>
+                <h2>{{ data.agent_count }}</h2>
+                <small>Agen terkonfigurasi</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Token</p>
+                <h2>{{ "{:,}".format(data.total_tokens) }}</h2>
+                <small>Input dan output</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Laporan Riset</p>
+                <h2>{{ data.reports|length }}</h2>
+                <small>Lima laporan terbaru maksimal</small>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Departemen</h3>
+                    <a href="/departments">Lihat semua</a>
+                </div>
+
+                {% for department in data.departments %}
+                <div class="department-item">
+                    <div class="department-icon">◈</div>
+                    <div>
+                        <strong>{{ department }}</strong>
+                        <small>Departemen KHWARI</small>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Agent Terdaftar</h3>
+                    <a href="/agents">Lihat semua</a>
+                </div>
+
+                <div class="agent-item">
+                    <div class="agent-avatar">R</div>
+                    <div>
+                        <strong>{{ data.agent_name }}</strong>
+                        <small>{{ data.agent_role }}</small>
+                    </div>
+                    <span class="status">Configured</span>
+                </div>
+
+                <div class="agent-details">
+                    <p>Model AI</p>
+                    <strong>{{ data.model_name }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>API Management</h3>
+                </div>
+
+                {% for name, configured in data.api_status.items() %}
+                <div class="api-item">
+                    <strong>{{ name }}</strong>
+                    {% if configured %}
+                        <span class="status">Terkonfigurasi</span>
+                    {% else %}
+                        <span class="status inactive">Belum diatur</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Penggunaan Token</h3>
+                </div>
+
+                <div class="token-number">
+                    {{ "{:,}".format(data.total_tokens) }}
+                </div>
+                <p class="muted">Total token tercatat</p>
+
+                <div class="token-details">
+                    <div>
+                        <small>Input</small>
+                        <strong>{{ "{:,}".format(data.input_tokens) }}</strong>
+                    </div>
+                    <div>
+                        <small>Output</small>
+                        <strong>{{ "{:,}".format(data.output_tokens) }}</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel reports">
+            <div class="panel-heading">
+                <h3>Laporan Terbaru</h3>
+            </div>
+
+            {% for report in data.reports %}
+            <div class="report-item">
+                <span>▤</span>
+                <strong>{{ report.name }}</strong>
+                <small>Dokumen Markdown</small>
+            </div>
+            {% else %}
+            <p class="muted">Belum ada laporan.</p>
+            {% endfor %}
+        </section>
+
+        <footer>
+            KHWARI AI Ecosystem · Dashboard v1.0
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

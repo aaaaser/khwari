@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ department.name }} - KHWARI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KHWARI</h2>
+                <small>AI Ecosystem</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+        <a class="menu" href="/">▦ Overview</a>
+        <a class="menu active" href="/departments">▤ Departemen</a>
+        <a class="menu" href="/agents">◈ Agents</a>
+
+        <p class="menu-label">MANAJEMEN</p>
+        <a class="menu" href="#">⌘ API Management</a>
+        <a class="menu" href="#">▣ Token Usage</a>
+        <a class="menu" href="#">▤ Storage</a>
+        <a class="menu" href="#">◷ Activity Logs</a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2>{{ department.name }}</h2>
+                <p>Detail departemen KHWARI.</p>
+            </div>
+            <a href="/departments">← Kembali</a>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>{{ department.name }}</h2>
+                <p>{{ department.description }}</p>
+            </div>
+            <div class="welcome-icon">{{ department.icon }}</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Jumlah Agen</p>
+                <h2>{{ department.agent_count }}</h2>
+                <small>Agen terdaftar</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Token</p>
+                <h2>
+                    {% if department.id == 'jinggatech' %}
+                    {{ "{:,}".format(data.total_tokens) }}
+                    {% else %}
+                    0
+                    {% endif %}
+                </h2>
+                <small>Penggunaan token</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Status</p>
+                <h2>{{ 'Aktif' if department.active else 'Belum Aktif' }}</h2>
+                <small>Status departemen</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Agen Departemen</h3>
+            </div>
+
+            {% if department.id == 'jinggatech' %}
+            <div class="agent-item">
+                <div class="agent-avatar">R</div>
+                <div>
+                    <strong>{{ data.agent_name }}</strong>
+                    <small>{{ data.agent_role }}</small>
+                </div>
+                <span class="status">Configured</span>
+            </div>
+            <div class="agent-details">
+                <p>Model AI</p>
+                <strong>{{ data.model_name }}</strong>
+            </div>
+            {% else %}
+            <p class="muted">
+                Belum ada agen yang terdaftar pada departemen ini.
+            </p>
+            {% endif %}
+        </section>
+
+        <br>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Informasi Departemen</h3>
+            </div>
+            <p class="muted">ID Departemen: {{ department.id }}</p>
+            <p class="muted">Nama: {{ department.name }}</p>
+            <p class="muted">Deskripsi: {{ department.description }}</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>
