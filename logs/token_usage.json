@@ -1,0 +1,15 @@
+{
+    "total_requests": 2,
+    "total_input_tokens": 774,
+    "total_output_tokens": 1238,
+    "total_tokens": 2012,
+    "departments": {
+        "jinggatech": {
+            "requests": 2,
+            "input_tokens": 774,
+            "output_tokens": 1238,
+            "total_tokens": 2012
+        }
+    },
+    "last_updated": "2026-12-18T08:55:35.315984"
+}
